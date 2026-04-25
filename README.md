@@ -1,2 +1,0 @@
-# checkvartay
-no cap

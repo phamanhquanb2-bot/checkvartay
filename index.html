@@ -1,0 +1,118 @@
+# checkvartay
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương trình đoán người Tày - tày Edition</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background-color: #000; color: #00ff00; text-align: center; padding: 20px; }
+        .container { max-width: 700px; margin: auto; border: 2px solid #00ff00; padding: 30px; border-radius: 10px; background: #111; box-shadow: 0 0 15px #00ff00; }
+        h1 { text-transform: uppercase; letter-spacing: 5px; color: #ff0000; text-shadow: 2px 2px #fff; }
+        .question { margin-bottom: 25px; text-align: left; padding: 15px; background: #222; border-radius: 5px; }
+        button { background: #ff0000; color: white; border: none; padding: 15px 30px; font-weight: bold; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        button:hover { background: #cc0000; box-shadow: 0 0 10px #ff0000; }
+        #result { margin-top: 30px; font-size: 28px; font-weight: bold; border-top: 2px dashed #00ff00; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HỆ THỐNG CHECK VAR NGƯỜI TÀY</h1>
+    <p>Dùng cho đối tượng: Đòi nợ thuê, lừa đảo, hoặc người thiếu tỉnh táo và fan anh ộ i a <a href=""></a>.</p>
+    <hr color="#00ff00">
+    
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Mày biết anh Độ Mixi không?</p>
+            <input type="radio" name="q1" value="1"> Có, Gray Thanh Độ chứ ai <br>
+            <input type="radio" name="q1" value="0"> Ai thế? Không biết
+        </div>
+
+        <div class="question">
+            <p>2. Mày ăn bã mía bao giờ chưa?</p>
+            <input type="radio" name="q2" value="1"> Rồi, ăn suốt (người Tày mới hiểu) <br>
+            <input type="radio" name="q2" value="0"> Mía ai lại ăn bã?
+        </div>
+
+        <div class="question">
+            <p>3. 120 Yên Lãng, Hà Nội là gì?</p>
+            <input type="radio" name="q3" value="1"> nhà của gày tay <br>
+            <input type="radio" name="q3" value="0"> Trụ sở ngân hàng tày ba
+        </div>
+
+        <div class="question">
+            <p>4. Nhân vật nào hút shisha ở bar?</p>
+            <input type="radio" name="q4" value="1"> Ộ i a <br>
+            <input type="radio" name="q4" value="1"> Một người lạ(liên quan đến tày)
+        </div>
+
+        <div class="question">
+            <p>5. Anh nào lên stream bảo không được hút thuốc nhưng chính anh ấy lại hút shashi ?</p>
+            <input type="radio" name="q5" value="0"> Ộ i a <br>
+            <input type="radio" name="q5" value="1"> Độ Mixi 
+        </div>
+
+        <div class="question">
+            <p>6. câu "alo vũ à vũ" là của ai?</p>
+            <input type="radio" name="q6" value="1"> thằng tày <br>
+            <input type="radio" name="q6" value="0"> Tao
+        </div>
+
+        <div class="question">
+            <p>7. Bài toán y = -2x + 3 dùng để làm gì?</p>
+            <input type="radio" name="q7" value="1"> Giải bài tập và check "Độ" ngu  <br>
+            <input type="radio" name="q7" value="0"> Tính tiền nợ
+        </div>
+
+        <div class="question">
+            <p>anh tày có bị gray không ?</p>
+            <input type="radio" name="q8" value="1"> có <br>
+            <input type="radio" name="q8" value="0"> không
+        </div>
+
+        <div class="question">
+            <p>9. bọn gọi làm phiền như minh gray có đáng bị chết không?</p>
+            <input type="radio" name="q9" value="1"> có <br>
+            <input type="radio" name="q9" value="0"> không
+        </div>
+
+        <div class="question">
+            <p>10. minh nho có bị gray không</p>
+            <input type="radio" name="q10" value="0"> Có, yếu sinh lý lắm <br>
+            <input type="radio" name="q10" value="1"> Không
+        </div>
+
+        <button type="button" onclick="checkResult()">KẾT QUẢ CHECK VAR</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkResult() {
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+        let count = 0;
+        for (let value of formData.values()) {
+            score += parseInt(value);
+            count++;
+        }
+
+        const resultDiv = document.getElementById('result');
+        if (count < 10) {
+            resultDiv.innerHTML = "<span style='color: #ffff00;'>Trả lời hết đi con trai!</span>";
+            return;
+        }
+
+        if (score >= 9) {
+            resultDiv.innerHTML = "Score: " + score + "/10 <br> <span style='color: #00ff00;'>MÀY LÀ NGƯỜI TÀY CHÍNH GỐC!</span>";
+        } else {
+            resultDiv.innerHTML = "Score: " + score + "/10 <br> <span style='color: #ff0000;'>MÀY THÌ KINH RỒI! (Đồ lừa đảo)</span>";
+        }
+    }
+</script>
+
+</body>
+</html>
